@@ -1,0 +1,4 @@
+split,queries,pairs,unique candidate titles,duplicate pairs,duplicate rate,candidates / query (mean),duplicates / query (mean),duplicates / query (max)
+train,17847,533738,331562,20666,0.0387,29.91,1.16,6
+val,2000,59784,54785,2352,0.0393,29.89,1.18,5
+test,2992,89470,79806,3467,0.0388,29.9,1.16,6
