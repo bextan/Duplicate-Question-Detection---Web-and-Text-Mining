@@ -1,0 +1,4 @@
+split,tokens,vocabulary size,type/token ratio,hapax legomena (freq=1),OOV rate vs train (tokens)
+train,1840385,49636,0.027,31734,
+val,291184,14108,0.0485,8325,0.0153
+test,426091,18137,0.0426,10889,0.0145
