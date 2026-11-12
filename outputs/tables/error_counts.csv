@@ -1,0 +1,3 @@
+model,false negatives,FN with no shared token,false positives,FP with Jaccard >= 0.4,queries whose duplicate is not top-1
+TF-IDF,2576,0.5%,5948,74.0%,2298
+MiniLM (pretrained),2344,0.6%,4759,74.8%,1895

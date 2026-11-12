@@ -1,0 +1,11 @@
+query,candidate,score_minilm,rank_minilm,jaccard
+Uncaught ReferenceError: google is not defined,Uncaught ReferenceError: google is not defined,1.0000002,2,1.0
+Uncaught ReferenceError: google is not defined,Uncaught ReferenceError: google is not defined,1.0000002,2,1.0
+python valueerror : too many values to unpack,Python ValueError: Too many values to unpack,1.0000002,2,1.0
+pygame.error: video system not initialized,pygame.error: video system not initialized,1.0000002,2,1.0
+pygame.error: video system not initialized,pygame.error: video system not initialized,1.0000002,2,1.0
+Python nested dict comprehension,Python nested dict comprehension,1.0000002,1,1.0
+html5 canvas toDataURL returns blank image,html5 canvas toDataURL returns blank image,1.0000001,1,1.0
+RuntimeError on windows trying python multiprocessing,RuntimeError on windows trying python multiprocessing,1.0,1,1.0
+python RuntimeError: dictionary changed size during iteration,Python RuntimeError: dictionary changed size during iteration,1.0,1,1.0
+IOError: [Errno 2] No such file or directory,IOError: [Errno 2] No such file or directory,0.99999994,1,1.0
