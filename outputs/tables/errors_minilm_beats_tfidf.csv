@@ -1,0 +1,11 @@
+query,candidate,jaccard,rank_tfidf,rank_minilm,rank gain
+"Knockout ViewModel base class, Javascript inheritance",Knockout JS Model Inheritance,0.25,30,1,29
+Why is EventListenerList traversed backwards in fireFooXXX()?,EventListenerList firing order,0.16666666666666666,30,1,29
+What is Angular.noop used for?,Use of noop function in angularjs,0.14285714285714285,30,1,29
+Make repeated scrollBy smoother like jQuery's animate scrollTop,Animated javascript scrollBy,0.1,30,1,29
+Why are lil_matrix and dok_matrix so slow compared to common dict of dicts?,"How to read/traverse/slice Scipy sparse matrices (LIL, CSR, COO, DOK) faster?",0.0,30,1,29
+"Python26, Win32, ZBar - ImportError: DLL load failed",Installing Zbar in Windows for Python 2.6.6,0.07692307692307693,30,1,29
+Mercurial and hgweb on IIS 7.5 - python error,Unable to get Mercurial's hgweb.cgi working on IIS7,0.06666666666666667,30,1,29
+"Why does new BigDecimal(""0.0"").stripTrailingZeros() have a scale of 1?",Why doesn't BigDecimal.stripTrailingZeros() remove always all trailing zeros?,0.15384615384615385,30,1,29
+XMLStreamWriter writeCharacters without escaping,How to write unescaped XML to XMLStreamWriter?,0.16666666666666666,30,1,29
+Java SAXParser: Different between `localName` and `qName`,XML SAX: Explain result in `qName` and `localName` in one example XML file,0.18181818181818182,30,1,29

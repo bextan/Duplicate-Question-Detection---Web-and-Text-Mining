@@ -1,0 +1,11 @@
+query,candidate,jaccard,rank_tfidf,rank_minilm,rank gain
+Java generics involving inheritance and this,what the usefulness about Java generics involving inheritance and generics extends self,0.5714285714285714,1,27,-26
+Best-of-breed JavaScript datatable widget/library,filering PrimeUI datatable,0.125,4,28,-24
+Rails - Calling CoffeeScript from JavaScript,Calling coffeescript functions from console,0.3333333333333333,3,27,-24
+"In JavaScript, eval(010) returns 8","How to convert a number 010 to a string ""010""",0.125,7,30,-23
+new pythonic style for shared axes square subplots in matplotlib?,Pyplot: Shared axes and no space between subplots,0.2727272727272727,5,28,-23
+how to split column of tuples in pandas dataframe?,Pandas: plot a dataframe containing a column of tuples,0.5714285714285714,3,26,-23
+Javascript camelCase to Regular Form,Regular Expression: Convert a numeric string from camelCase to regular,0.25,1,23,-22
+Token pattern for n-gram in TfidfVectorizer in python,Fast n-gram calculation,0.14285714285714285,3,25,-22
+"What does i=i mean, when creating a lambda in python?",Creating lambda inside a loop,0.2857142857142857,2,24,-22
+Create all possible char combinations from an unknown amount of lists in python,combinations between two lists?,0.2857142857142857,7,29,-22
