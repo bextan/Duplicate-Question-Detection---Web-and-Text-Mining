@@ -1,0 +1,4 @@
+split,identical-title pairs,labelled duplicate,labelled NON-duplicate,queries affected
+train,328,98,230,211
+val,40,15,25,32
+test,47,17,30,39
