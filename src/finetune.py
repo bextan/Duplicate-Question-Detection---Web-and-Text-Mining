@@ -14,8 +14,9 @@ other positive/negative in the batch ("in-batch negatives"). This is the
 standard contrastive objective for retrieval and is how all-MiniLM-L6-v2 was
 trained originally, so we continue with the same objective on our domain.
 
-The validation queries (data.py) are excluded, so the test split and the
-threshold-tuning split never leak into training.
+The validation queries (data.py) are excluded, so the threshold-tuning split
+never leaks into training. Training pairs that are also labelled duplicate
+pairs in the test split are removed too (see test_duplicate_pairs).
 """
 from __future__ import annotations
 
@@ -29,11 +30,34 @@ from .data import load_pairs
 from .preprocess import clean_text
 
 
-def build_triplets(pairs: pd.DataFrame, max_pairs: int | None, seed: int) -> pd.DataFrame:
+def _norm(s: pd.Series) -> pd.Series:
+    return s.map(clean_text).str.lower().str.strip()
+
+
+def test_duplicate_pairs() -> set[tuple[str, str]]:
+    """(query, duplicate) title pairs labelled duplicate in the test split, both orders.
+
+    About 29% of the test duplicate pairs also occur as duplicate pairs in the
+    HF train split. Training on them would let the fine-tuned model memorise
+    test answers, so they are removed from the training triplets.
+    """
+    test = load_pairs("test")
+    pos = test[test["label"] == 1]
+    pairs = set(zip(_norm(pos["query"]), _norm(pos["candidate"])))
+    return pairs | {(b, a) for a, b in pairs}
+
+
+def build_triplets(pairs: pd.DataFrame, max_pairs: int | None, seed: int,
+                   exclude: set[tuple[str, str]] | None = None) -> pd.DataFrame:
     rng = np.random.default_rng(seed)
     pos = pairs[pairs["label"] == 1][["qid", "query", "candidate"]]
     negs = pairs[pairs["label"] == 0].groupby("qid")["candidate"].apply(list)
     pos = pos[pos["qid"].isin(negs.index)]
+    if exclude:
+        keys = list(zip(_norm(pos["query"]), _norm(pos["candidate"])))
+        keep = np.array([k not in exclude for k in keys])
+        print(f"[finetune] removed {(~keep).sum():,} training pairs that are test duplicate pairs")
+        pos = pos[keep]
     triplets = pd.DataFrame({
         "anchor": pos["query"].map(clean_text).values,
         "positive": pos["candidate"].map(clean_text).values,
@@ -61,7 +85,8 @@ def main() -> None:
                                        SentenceTransformerTrainingArguments, losses)
     from sentence_transformers.training_args import BatchSamplers
 
-    triplets = build_triplets(load_pairs("train"), args.max_pairs, config.SEED)
+    triplets = build_triplets(load_pairs("train"), args.max_pairs, config.SEED,
+                              exclude=test_duplicate_pairs())
     print(f"[finetune] {len(triplets):,} training triplets, e.g.\n{triplets.head(3).to_string()}")
 
     model = SentenceTransformer(config.PRETRAINED_MODEL)

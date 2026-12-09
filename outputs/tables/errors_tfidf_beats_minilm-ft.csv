@@ -1,0 +1,11 @@
+query,candidate,jaccard,rank_tfidf,rank_minilm-ft,rank gain
+Java generics involving inheritance and this,what the usefulness about Java generics involving inheritance and generics extends self,0.5714285714285714,1,27,-26
+Token pattern for n-gram in TfidfVectorizer in python,Fast n-gram calculation,0.14285714285714285,3,26,-23
+Using XMLHttpRequest without CORS by modifying HTTP headers?,Modifying HTTP response headers in Firefox,0.375,3,25,-22
+How to add label values and error bars to a JFreeChart line chart?,"JFreeChart StackedXYAreaRenderer causes ""crimp"" in chart",0.18181818181818182,8,30,-22
+How to enable qtip2 in Piechart made by Plottable.js/D3.js,How to format number precision to two digit decimals in Plottable.js Piechart labels,0.2857142857142857,4,25,-21
+Create all possible char combinations from an unknown amount of lists in python,combinations between two lists?,0.2857142857142857,7,28,-21
+-Xms : Initial heap size or minimum heap size?,Java Out of memory - Out of heap size,0.2857142857142857,6,26,-20
+How to change the main display of dropdown when an item is selected in bootstrap,Change the text of dropdown menu when an item is selected,0.4444444444444444,2,21,-19
+"programmatically click Gmail's ""show original"" button in a chrome extension?",Chrome extension - retrieving global variable from webpage,0.18181818181818182,8,27,-19
+Detect Chinese character in java,Add a space between every Chinese character,0.3333333333333333,7,26,-19

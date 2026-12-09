@@ -1,11 +1,11 @@
-query,candidate,score_minilm,rank_minilm,jaccard
-Avoiding overriding of superclass variables. Mangling or alternatives,Python name mangling,0.12840728,26,0.14285714285714285
-Motive behind strict mode syntax error when deleting an unqualified identifier?,Deleting an object from a array in javascript,0.17731997,19,0.09090909090909091
-"python bug with __le__, __ge__?","Why are (lt, gt) and (le, ge) reflections instead of (lt, ge) and (le, gt)?",0.2580247,24,0.0
-Creating a Confidence Ellipses in a sccatterplot using matplotlib,multidimensional confidence intervals,0.28001997,24,0.125
-Alternative to Mayavi for scientific 3d plotting,"Does Mayavi ""Font Size"" text property work?",0.29910085,30,0.09090909090909091
-Tkinter IntVar returning PY_VAR0 instead of value,sqlite3.OperationalError: no such column: PY_VAR0,0.30851054,30,0.09090909090909091
-Best-of-breed JavaScript datatable widget/library,filering PrimeUI datatable,0.30945295,28,0.125
-import com.sun.image.codec.jpeg.*,Sun's Java Package Naming Convention: sun vs. com.sun,0.3369258,28,0.14285714285714285
-"Automatically stop ""tail -f catalina.out"" when exception found or server is running","Understanding the ""tail -f in python""",0.34327686,11,0.1
-mlock a variable in python,Prevent RAM from paging to swap area (mlock),0.34417528,26,0.125
+query,candidate,score_minilm-ft,rank_minilm-ft,jaccard
+Motive behind strict mode syntax error when deleting an unqualified identifier?,Deleting an object from a array in javascript,0.24280316,16,0.09090909090909091
+Avoiding overriding of superclass variables. Mangling or alternatives,Python name mangling,0.29526132,21,0.14285714285714285
+Creating a Confidence Ellipses in a sccatterplot using matplotlib,multidimensional confidence intervals,0.30753994,25,0.125
+Re-using same instance again webdriverJS,WebdriverJS Set viewport Size,0.3224743,23,0.16666666666666666
+No marker displayed on the map in my route tracking activity with Google Play Services version 9.0.83,Downgrading 9.0.83 Google Play Services manually to avoid DynamiteModule: Failed to load module descriptor,0.32565105,20,0.30434782608695654
+Tkinter IntVar returning PY_VAR0 instead of value,sqlite3.OperationalError: no such column: PY_VAR0,0.32982957,30,0.09090909090909091
+"Backbone.js Memory Management, Rising DOM Node Count",PhoneGap Memory Management,0.35256904,23,0.2
+import com.sun.image.codec.jpeg.*,Sun's Java Package Naming Convention: sun vs. com.sun,0.35432357,26,0.14285714285714285
+"Sun, Audio-player and Sound I/O",How does one loop audio files in Java?,0.3575222,15,0.125
+Alternative to Mayavi for scientific 3d plotting,"Does Mayavi ""Font Size"" text property work?",0.3592551,30,0.09090909090909091

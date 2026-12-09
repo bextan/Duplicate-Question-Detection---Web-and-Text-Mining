@@ -1,3 +1,4 @@
 model,mean sim (duplicates),mean sim (non-dup),median sim (duplicates),median sim (non-dup),mean gap,Cohen's d,KS statistic
 TF-IDF,0.4298,0.2864,0.3958,0.2433,0.1434,0.83,0.2886
 MiniLM (pretrained),0.7586,0.5701,0.7725,0.5811,0.1885,1.0873,0.4593
+MiniLM (fine-tuned),0.7613,0.5675,0.7723,0.5757,0.1938,1.1685,0.4942

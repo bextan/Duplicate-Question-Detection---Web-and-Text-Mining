@@ -142,15 +142,19 @@ encoded only once.
 Triplets (query, duplicate, one hard non-duplicate) and **MultipleNegativesRankingLoss**:
 for each query the duplicate must score higher than its hard negative *and* every other
 title in the batch. `NO_DUPLICATES` batching avoids the same title appearing as a false
-in-batch negative. One epoch on the full train split is about 18k triplets
-(≈ 290 steps at batch size 64). That takes a few minutes on a GPU but roughly 1–1.5 hours
-on a 4-core laptop CPU (measured: ~6–12 s per step). Options:
+in-batch negative.
 
-* quick CPU run: `python -m src.finetune --max-pairs 4000` (≈ 63 steps, ~10 min)
+**Test leakage is removed.** About 29% of the test duplicate pairs also appear as duplicate
+pairs in the HF train split. `finetune.py` drops every training pair that is a test duplicate
+pair (1,021 pairs), so the fine-tuned model never sees a test answer.
+
+The reported model was trained for one epoch on the full train split: **19,645 triplets**,
+307 steps at batch size 64, learning rate 2e-5. That took 76 minutes on an 8-thread laptop
+CPU (~13 s per step); a GPU does it in a few minutes. Options:
+
+* quick CPU run: `python -m src.finetune --max-pairs 4000` (≈ 63 steps, ~15 min)
 * full run on a free **Google Colab GPU**: upload the project, `pip install -r requirements.txt`,
   run `python -m src.finetune`, then download `models/minilm-finetuned/`
-
-Say in the report how many pairs you trained on.
 
 ### 6. Analysis (`src/analysis.py`)
 * metric comparison chart
@@ -169,20 +173,26 @@ side by side, and see the top-k most similar existing questions with similarity 
 Results above the model's validation threshold are flagged as likely duplicates. For test
 questions, the true duplicate is marked so you can see whether it was found.
 
-## Results so far (test split, 2,992 queries)
+## Results (test split, 2,992 queries)
 
 | model | MAP [95% CI] | MRR | P@1 | R@5 | nDCG@10 | F1 | PR-AUC |
 |---|---|---|---|---|---|---|---|
 | TF-IDF | 0.362 [0.348, 0.375] | 0.376 | 0.237 | 0.475 | 0.421 | 0.173 | 0.103 |
 | MiniLM (pretrained) | 0.508 [0.495, 0.522] | 0.524 | 0.368 | 0.680 | 0.581 | 0.240 | 0.162 |
-| MiniLM (fine-tuned) | *run `src.finetune` + `src.evaluate --models minilm-ft`* | | | | | | |
+| MiniLM (fine-tuned) | **0.524** [0.511, 0.538] | **0.539** | **0.378** | **0.709** | **0.599** | **0.252** | **0.172** |
 
 What the analysis shows:
 * MiniLM beats TF-IDF by +0.147 MAP: better on 1,736 queries, worse on 735, ties on 521.
   Wilcoxon signed-rank p ≈ 3e-94.
-* Score separation (Cohen's d) improves from 0.83 to 1.09; KS statistic from 0.29 to 0.46.
+* Fine-tuning adds a further +0.016 MAP over pretrained MiniLM: better on 890 queries, worse
+  on 633, ties on 1,469 (Wilcoxon p ≈ 9e-11). The gain is small but consistent, and it shows up
+  in every word-overlap group. It is small because MiniLM was already pretrained on Stack
+  Exchange duplicate titles.
+* Score separation (Cohen's d) improves from 0.83 (TF-IDF) to 1.09 (MiniLM) and 1.17
+  (fine-tuned); KS statistic from 0.29 to 0.46 and 0.49.
 * The gap is largest when the duplicate shares few words with the query: Jaccard 0–0.2 gives
-  MAP 0.13 for TF-IDF vs 0.29 for MiniLM. This is the paraphrase case embeddings exist for.
+  MAP 0.13 for TF-IDF vs 0.29 for MiniLM and 0.31 fine-tuned. This is the paraphrase case
+  embeddings exist for.
 * TF-IDF fails on rare identifiers outside its vocabulary (e.g. "valgrind"). MiniLM
   sometimes misses duplicates that depend on a specific term, where lexical match wins.
 * F1 values are low for both models because the task is very imbalanced (3.9% duplicates)
